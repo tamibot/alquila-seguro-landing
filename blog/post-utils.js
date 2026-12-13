@@ -24,6 +24,21 @@
     });
   });
 
+  // Botón de WhatsApp al final del artículo: mismo evento que los botones de WhatsApp de la home
+  // (GTM tiene una etiqueta de GA4 por evento; el Sheet de métricas lo cuenta como lead).
+  document.querySelectorAll('[data-whatsapp-cta]').forEach((link) => {
+    link.addEventListener('click', () => {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'whatsapp_landing_click',
+        cta_text: (link.textContent || '').trim(),
+        cta_href: link.getAttribute('href') || '',
+        cta_section: 'blog_article_end',
+        cta_origin: 'landing_whatsapp'
+      });
+    });
+  });
+
   const shareLinks = Array.from(document.querySelectorAll('[data-share]'));
   if (!shareLinks.length) {
     return;
