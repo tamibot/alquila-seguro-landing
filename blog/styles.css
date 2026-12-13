@@ -423,6 +423,15 @@ a { text-decoration: none; color: inherit; }
   font-size: 0.9rem;
 }
 
+.whatsapp-end {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.btn-whatsapp {
+  background: #128c7e;
+}
+
 .share-box {
   margin-top: 24px;
   padding-top: 18px;
